@@ -1,20 +1,25 @@
 class Solution {
         public String resultingString(String s) {
-                StringBuilder stack = new StringBuilder();
+                Stack<Character> st = new Stack<>();
+                        st.push(s.charAt(0));
+                                for (int i = 1; i < s.length(); i++) {
+                                            if (st.isEmpty()) {
+                                                            st.push(s.charAt(i));
+                                                                            continue;
+                                                                                        }
+                                                                                                    int diff = Math.abs(s.charAt(i) - st.peek());
+                                                                                                                diff = Math.min(diff, 26 - diff);
+                                                                                                                            if (diff == 1)
+                                                                                                                                            st.pop();
+                                                                                                                                                        else
+                                                                                                                                                                        st.push(s.charAt(i));
+                                                                                                                                                                                }
+                                                                                                                                                                                        StringBuilder ans = new StringBuilder();
 
-                        for (char c : s.toCharArray()) {
-                                    if (stack.length() > 0 && isConsecutive(stack.charAt(stack.length() - 1), c)) {
-                                                    stack.deleteCharAt(stack.length() - 1);
-                                                                } else {
-                                                                                stack.append(c);
-                                                                                            }
-                                                                                                    }
+                                                                                                                                                                                                while (!st.isEmpty()) {
+                                                                                                                                                                                                            ans.append(st.pop());
+                                                                                                                                                                                                                    }
 
-                                                                                                            return stack.toString();
-                                                                                                                }
-
-                                                                                                                    private boolean isConsecutive(char a, char b) {
-                                                                                                                            int diff = Math.abs(a - b);
-                                                                                                                                    return diff == 1 || diff == 25;
-                                                                                                                                        }
-                                                                                                                                        }
+                                                                                                                                                                                                                            return ans.reverse().toString();
+                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                }
